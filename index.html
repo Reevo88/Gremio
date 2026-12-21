@@ -391,5 +391,9 @@ function goFull(){const d=document.documentElement;if(document.fullscreenElement
 goFull();
 ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,goFull,{passive:true}));
 </script>
+<script>
+function zapFullscreen(){try{var el=document.documentElement;var r=el.requestFullscreen||el.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(el);}catch(e){}}
+document.addEventListener('click',function h(){zapFullscreen();document.removeEventListener('click',h);},{once:true});
+</script>
 </body>
 </html>
