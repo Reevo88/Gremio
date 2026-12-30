@@ -276,10 +276,11 @@ function openDay(g,d,all){const m=state.month;const lv=live[g[3]+'|'+g[5]];
    :g[0]===em?g[1]+' a '+g[2]+' de '+MONTHS[g[0]].toLowerCase()
    :g[1]+' de '+MONTHS[g[0]].toLowerCase()+' a '+g[2]+' de '+MONTHS[em].toLowerCase();
  const COMP={CBF:'Brasileirão',FGF:'Gauchão',COPA:'Copa do Brasil',LIB:'CONMEBOL Libertadores'};
+ const away=g[5]===0;const greImg='<img src="'+LOGOS.GREMIO+'">';const oppImg=CRESTS[g[3]]?'<img src="'+CRESTS[g[3]]+'">':'<div class="shield">?</div>';
  document.getElementById('mcard').innerHTML='<img class="fed" src="'+LOGOS[g[4]]+'"><h3>'+COMP[g[4]]+'</h3>'
- +'<div class="vs"><img src="'+LOGOS.GREMIO+'"><b>x</b>'+(CRESTS[g[3]]?'<img src="'+CRESTS[g[3]]+'">':'<div class="shield">?</div>')+'</div>'
- +'<h3>Grêmio x '+g[3]+'</h3><p>'+(g[5]===1?'Arena do Grêmio':g[5]===0?'Fora de casa':'Mando a definir')+'<br>'+(lv?lv.full:'Janela: '+win+' de 2027<br>Dia exato e hora ainda não divulgados')+'</p>'
- +(all&&all.length>1?'<p>Também neste dia: '+all.slice(1).map(x=>COMP[x[4]]+' x '+x[3]).join(' · ')+'</p>':'')+'<button id="close">Fechar</button>';
+ +'<div class="vs">'+(away?oppImg:greImg)+'<b>x</b>'+(away?greImg:oppImg)+'</div>'
+ +'<h3>'+(away?g[3]+' x Grêmio':'Grêmio x '+g[3])+'</h3><p>'+(g[5]===1?'Arena do Grêmio':g[5]===0?'Fora de casa':'Mando a definir')+'<br>'+(lv?lv.full:'Janela: '+win+' de 2027<br>Dia exato e hora ainda não divulgados')+'</p>'
+ +(all&&all.length>1?'<p>Também neste dia: '+all.slice(1).map(x=>COMP[x[4]]+' '+(x[5]===0?x[3]+' x Grêmio':'Grêmio x '+x[3])).join(' · ')+'</p>':'')+'<button id="close">Fechar</button>';
  document.getElementById('modal').classList.remove('hidden');
  document.getElementById('close').onclick=()=>document.getElementById('modal').classList.add('hidden');
 }
