@@ -312,8 +312,8 @@ async function updateLive(){
    if(sp.getHours()===0&&sp.getMinutes()===0)return; // meia-noite = hora não definida
    live[opp+'|'+home]={month:sp.getMonth(),day:sp.getDate(),time:sp.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),full:sp.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+' · '+sp.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
    n++;});
-  upd.textContent=n?('Atualizado agora · '+n+' jogo(s) do Brasileirão com dia e hora confirmados (ESPN) · Gauchão com tabela detalhada da FGF'):'Gauchão com dia e hora da tabela detalhada da FGF · Brasileirão nas janelas da tabela básica CBF';
- }catch(e){upd.textContent='Sem conexão agora · mostrando as janelas da tabela básica CBF/FGF';}
+  upd.textContent=n?('Atualizado agora · '+n+' jogo(s) do Brasileirão com dia e hora confirmados (ESPN)'):'Brasileirão nas janelas da tabela básica CBF · datas ainda não confirmadas';
+ }catch(e){upd.textContent='Sem conexão agora · mostrando as janelas da tabela básica CBF';}
  render();
 }
 
