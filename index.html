@@ -132,9 +132,9 @@ table.tab tr.gre{background:rgba(255,255,255,.92);color:#0a2f66}
 #upd{display:block;font-size:11px;opacity:.85;margin-top:3px}
 
 /* v3: página avulsa */
-html,body{margin:0;background:#020c1f}
-body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
-.wrap{width:100%;max-width:440px;height:min(800px,calc(100dvh - 24px));min-height:640px}
+html,body{margin:0;background:#020c1f;overscroll-behavior:none}body{overflow:hidden;position:fixed;inset:0}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+.wrap{width:100%;max-width:440px;height:min(800px,calc(100svh - 24px));min-height:640px}
 .tbd img.fedsm,.cont.tbd img.fedsm{background:#0a2f66;border-radius:4px;padding:1px 2px;opacity:1}
 .cover .feds{display:flex;gap:26px;margin:auto 0;justify-content:center}
 .cover .feds img{height:58px;width:58px}
@@ -142,10 +142,10 @@ body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-
 .coverleft{justify-content:flex-end;padding-bottom:18px}
 
 /* v4: tela cheia */
-.wrap{height:calc(100dvh - 24px);max-width:480px;min-height:600px}
+.wrap{height:calc(100svh - 24px);max-width:480px;min-height:600px}
 @media (max-width:600px){
  body{padding:0}
- .wrap{max-width:none;height:100vh;height:100dvh;border-radius:0;min-height:560px;
+ .wrap{max-width:none;height:100vh;height:100svh;border-radius:0;min-height:560px;
   padding:calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
  .bgimg{border-radius:0}
 }
@@ -400,12 +400,7 @@ applyWp();render();
 function goFull(){const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;
  const f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f)return;
  try{const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{});}catch(e){}}
-goFull();
-['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,goFull,{passive:true}));
-</script>
-<script>
-function zapFullscreen(){try{var el=document.documentElement;var r=el.requestFullscreen||el.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(el);}catch(e){}}
-document.addEventListener('click',function h(){zapFullscreen();document.removeEventListener('click',h);},{once:true});
+document.addEventListener('pointerdown',function h(){goFull();document.removeEventListener('pointerdown',h);},{passive:true});
 </script>
 </body>
 </html>
